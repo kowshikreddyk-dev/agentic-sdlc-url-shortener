@@ -1,0 +1,49 @@
+{"ts":"2026-08-03T14:52:07.910319653Z","stage":"ENGINE","event":"RUN_START","detail":"stages=[REQ, DESIGN, IMPL, TEST, SEC_SCAN, DOCS, RELEASE]"}
+{"ts":"2026-08-03T14:52:07.922696665Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [REQ]"}
+{"ts":"2026-08-03T14:52:07.928519417Z","stage":"REQ","event":"ENTRY_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:07.954165988Z","stage":"REQ","event":"AGENT_START","detail":"Requirement understanding & normalisation (attempt 1)"}
+{"ts":"2026-08-03T14:52:07.967520825Z","stage":"REQ","event":"DECISION","detail":"requirement-agent: AMBIGUITY_DETECTED — cannot normalise without clarification: [qualitative goal without a measurable target (what metric, what threshold?), unclear which path matters: redirect latency (read) vs creation latency (write), solution space unconstrained: caching, indexing, precomputation all plausible]"}
+{"ts":"2026-08-03T14:52:07.969229847Z","stage":"REQ","event":"EXIT_GATE_FAIL","detail":"requirement is ambiguous: qualitative goal without a measurable target (what metric, what threshold?) | unclear which path matters: redirect latency (read) vs creation latency (write) | solution space unconstrained: caching, indexing, precomputation all plausible"}
+{"ts":"2026-08-03T14:52:07.971259279Z","stage":"REQ","event":"CLARIFICATION_NEEDED","detail":"requirement is ambiguous: qualitative goal without a measurable target (what metric, what threshold?) | unclear which path matters: redirect latency (read) vs creation latency (write) | solution space unconstrained: caching, indexing, precomputation all plausible"}
+{"ts":"2026-08-03T14:52:07.979193791Z","stage":"REQ","event":"DECISION","detail":"human-reviewer: CLARIFICATION_PROVIDED — Optimise the redirect (read) path. Target: p95 resolve latency < 5 ms at 10k RPS. Approved approach: bounded in-memory LRU cache in front of the store; capacity 10k entries; correctness over raw speed."}
+{"ts":"2026-08-03T14:52:07.979825975Z","stage":"REQ","event":"REPLAN_INTRA_STAGE","detail":"clarification received; re-executing stage with updated context"}
+{"ts":"2026-08-03T14:52:07.980216260Z","stage":"REQ","event":"AGENT_START","detail":"Requirement understanding & normalisation (attempt 2)"}
+{"ts":"2026-08-03T14:52:07.980686256Z","stage":"REQ","event":"DECISION","detail":"requirement-agent: SPEC_NORMALISED — requirement converted to testable problem statement with acceptance criteria"}
+{"ts":"2026-08-03T14:52:07.982134534Z","stage":"REQ","event":"EXIT_GATE_PASS","detail":"normalised spec produced"}
+{"ts":"2026-08-03T14:52:07.984895560Z","stage":"REQ","event":"STAGE_SUCCESS","detail":"requirement normalised into engineering spec"}
+{"ts":"2026-08-03T14:52:07.986398095Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [DESIGN]"}
+{"ts":"2026-08-03T14:52:07.990427127Z","stage":"DESIGN","event":"ENTRY_GATE_PASS","detail":"all required artifacts present: requirement.spec"}
+{"ts":"2026-08-03T14:52:07.991795076Z","stage":"DESIGN","event":"AGENT_START","detail":"Architecture & design (attempt 1)"}
+{"ts":"2026-08-03T14:52:07.992904305Z","stage":"DESIGN","event":"DECISION","detail":"design-agent: DESIGN_PRODUCED — isolated-module design chosen to keep blast radius minimal and validation cheap"}
+{"ts":"2026-08-03T14:52:07.994887973Z","stage":"DESIGN","event":"EXIT_GATE_PASS","detail":"all required artifacts present: design.doc"}
+{"ts":"2026-08-03T14:52:07.995218448Z","stage":"DESIGN","event":"STAGE_SUCCESS","detail":"design document and API contract produced"}
+{"ts":"2026-08-03T14:52:07.995592571Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [IMPL]"}
+{"ts":"2026-08-03T14:52:07.998666214Z","stage":"IMPL","event":"ENTRY_GATE_PASS","detail":"all required artifacts present: design.doc"}
+{"ts":"2026-08-03T14:52:07.999199712Z","stage":"IMPL","event":"AGENT_START","detail":"Implementation (code generation) (attempt 1)"}
+{"ts":"2026-08-03T14:52:08.017051327Z","stage":"IMPL","event":"DECISION","detail":"implementation-agent: CODE_GENERATED — wrote target/agentic-runs/ambiguous/generated/LruResolveCache.java (33 lines) per design contract"}
+{"ts":"2026-08-03T14:52:08.018596171Z","stage":"IMPL","event":"EXIT_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:08.018954733Z","stage":"IMPL","event":"STAGE_SUCCESS","detail":"implementation written: LruResolveCache.java"}
+{"ts":"2026-08-03T14:52:08.019348474Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [TEST, SEC_SCAN]"}
+{"ts":"2026-08-03T14:52:08.020042505Z","stage":"TEST","event":"ENTRY_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:08.020322381Z","stage":"TEST","event":"AGENT_START","detail":"Validation (compile + acceptance harness) (attempt 1)"}
+{"ts":"2026-08-03T14:52:08.025227814Z","stage":"SEC_SCAN","event":"ENTRY_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:08.025649937Z","stage":"SEC_SCAN","event":"AGENT_START","detail":"Security guardrail scan (attempt 1)"}
+{"ts":"2026-08-03T14:52:08.034798151Z","stage":"SEC_SCAN","event":"EXIT_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:08.035338142Z","stage":"SEC_SCAN","event":"STAGE_SUCCESS","detail":"security scan clean"}
+{"ts":"2026-08-03T14:52:08.928160263Z","stage":"TEST","event":"DECISION","detail":"test-agent: TESTS_GREEN — compiled with JDK compiler API and executed acceptance harness reflectively"}
+{"ts":"2026-08-03T14:52:08.929827343Z","stage":"TEST","event":"EXIT_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:08.930557708Z","stage":"TEST","event":"STAGE_SUCCESS","detail":"compile + self-test GREEN for LruResolveCache"}
+{"ts":"2026-08-03T14:52:08.935511321Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [DOCS]"}
+{"ts":"2026-08-03T14:52:08.937841921Z","stage":"DOCS","event":"ENTRY_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:08.938252762Z","stage":"DOCS","event":"AGENT_START","detail":"Documentation generation (attempt 1)"}
+{"ts":"2026-08-03T14:52:08.939021053Z","stage":"DOCS","event":"DECISION","detail":"documentation-agent: DOCS_GENERATED — documentation synchronised with implemented + validated behaviour"}
+{"ts":"2026-08-03T14:52:08.939279201Z","stage":"DOCS","event":"EXIT_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:08.939434231Z","stage":"DOCS","event":"STAGE_SUCCESS","detail":"module documentation generated"}
+{"ts":"2026-08-03T14:52:08.939664977Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [RELEASE]"}
+{"ts":"2026-08-03T14:52:08.940354830Z","stage":"RELEASE","event":"ENTRY_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:08.940766761Z","stage":"RELEASE","event":"DECISION","detail":"auto-approver (demo mode): APPROVED — Auto-approved for non-interactive run. In production this blocks on a human decision."}
+{"ts":"2026-08-03T14:52:08.941003043Z","stage":"RELEASE","event":"AGENT_START","detail":"Release readiness & sign-off (attempt 1)"}
+{"ts":"2026-08-03T14:52:08.941172557Z","stage":"RELEASE","event":"DECISION","detail":"release-agent: RELEASE_READY — readiness derived from live pipeline facts, not self-reported status"}
+{"ts":"2026-08-03T14:52:08.941355346Z","stage":"RELEASE","event":"EXIT_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:08.944120406Z","stage":"RELEASE","event":"STAGE_SUCCESS","detail":"release readiness checklist complete"}
+{"ts":"2026-08-03T14:52:08.944763109Z","stage":"ENGINE","event":"RUN_END","detail":"SUCCEEDED: all stages completed"}

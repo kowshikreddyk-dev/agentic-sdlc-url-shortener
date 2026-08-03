@@ -1,0 +1,143 @@
+
+============================================================================
+= SCENARIO 2 ? BROWNFIELD: fix DT-4711 (analytics double-counts redirects)
+============================================================================
+
+--- pass 1: applying patch attempt #1 (will fail validation) ---
+  [audit] ENGINE             RUN_START              stages=[REQ, IMPACT, DESIGN, IMPL, TEST, SEC_SCAN, DOCS, RELEASE]
+  [audit] ENGINE             WAVE_SCHEDULED         parallel wave: [REQ]
+  [audit] REQ                ENTRY_GATE_PASS        no gate conditions
+  [audit] REQ                AGENT_START            Requirement understanding & normalisation (attempt 1)
+  [audit] REQ                DECISION               requirement-agent: SPEC_NORMALISED ? requirement converted to testable problem statement with acceptance criteria
+  [audit] REQ                EXIT_GATE_PASS         normalised spec produced
+  [audit] REQ                STAGE_SUCCESS          requirement normalised into engineering spec
+  [audit] ENGINE             WAVE_SCHEDULED         parallel wave: [IMPACT]
+  [audit] IMPACT             ENTRY_GATE_PASS        all required artifacts present: requirement.spec
+  [audit] IMPACT             AGENT_START            Codebase reasoning / impact analysis (attempt 1)
+  [audit] IMPACT             DECISION               impact-agent: IMPACT_SCOPED ? change isolated to counting module; regression test mandatory before release
+  [audit] IMPACT             EXIT_GATE_PASS         no gate conditions
+  [audit] IMPACT             STAGE_SUCCESS          impact analysis complete ? blast radius scoped
+  [audit] ENGINE             WAVE_SCHEDULED         parallel wave: [DESIGN]
+  [audit] DESIGN             ENTRY_GATE_PASS        all required artifacts present: requirement.spec
+  [audit] DESIGN             AGENT_START            Architecture & design (attempt 1)
+  [audit] DESIGN             DECISION               design-agent: DESIGN_PRODUCED ? isolated-module design chosen to keep blast radius minimal and validation cheap
+  [audit] DESIGN             EXIT_GATE_PASS         all required artifacts present: design.doc
+  [audit] DESIGN             STAGE_SUCCESS          design document and API contract produced
+  [audit] ENGINE             WAVE_SCHEDULED         parallel wave: [IMPL]
+  [audit] IMPL               ENTRY_GATE_PASS        all required artifacts present: design.doc
+  [audit] IMPL               AGENT_START            Implementation (code generation) (attempt 1)
+  [audit] IMPL               DECISION               implementation-agent: CODE_GENERATED ? wrote target/agentic-runs/brownfield/generated/ClickCounter.java (18 lines) per design contract
+  [audit] IMPL               EXIT_GATE_PASS         no gate conditions
+  [audit] IMPL               STAGE_SUCCESS          implementation written: ClickCounter.java
+  [audit] ENGINE             WAVE_SCHEDULED         parallel wave: [TEST, SEC_SCAN]
+  [audit] TEST               ENTRY_GATE_PASS        no gate conditions
+  [audit] TEST               AGENT_START            Validation (compile + acceptance harness) (attempt 1)
+  [audit] SEC_SCAN           ENTRY_GATE_PASS        no gate conditions
+  [audit] SEC_SCAN           AGENT_START            Security guardrail scan (attempt 1)
+  [audit] SEC_SCAN           EXIT_GATE_PASS         no gate conditions
+  [audit] SEC_SCAN           STAGE_SUCCESS          security scan clean
+  [audit] TEST               DECISION               test-agent: TESTS_RED ? compiled with JDK compiler API and executed acceptance harness reflectively
+  [audit] TEST               AGENT_FAILURE          self-test returned false for ClickCounter
+  [audit] TEST               RETRY_SCHEDULED        attempt 1 failed; backing off 150 ms
+  [audit] TEST               AGENT_START            Validation (compile + acceptance harness) (attempt 2)
+  [audit] TEST               DECISION               test-agent: TESTS_RED ? compiled with JDK compiler API and executed acceptance harness reflectively
+  [audit] TEST               AGENT_FAILURE          self-test returned false for ClickCounter
+  [audit] TEST               RETRY_SCHEDULED        attempt 2 failed; backing off 150 ms
+  [audit] TEST               AGENT_START            Validation (compile + acceptance harness) (attempt 3)
+  [audit] TEST               DECISION               test-agent: TESTS_RED ? compiled with JDK compiler API and executed acceptance harness reflectively
+  [audit] TEST               AGENT_FAILURE          self-test returned false for ClickCounter
+  [audit] TEST               RETRY_SCHEDULED        attempt 3 failed; backing off 150 ms
+  [audit] TEST               AGENT_START            Validation (compile + acceptance harness) (attempt 4)
+  [audit] TEST               DECISION               test-agent: TESTS_RED ? compiled with JDK compiler API and executed acceptance harness reflectively
+  [audit] TEST               AGENT_FAILURE          self-test returned false for ClickCounter
+  [audit] ENGINE             ROLLBACK_BEGIN         unrecoverable failure at TEST; compensating in reverse completion order
+  [audit] IMPL               ROLLBACK_EXECUTED      restored original source from backup: target/agentic-runs/brownfield/generated/ClickCounter.java.bak
+  [audit] ENGINE             SAFE_STOP              engine halted in a safe, auditable state
+  [audit] ENGINE             RUN_END                SAFE_STOPPED: stage TEST failed after retries/fallback
+Pass 1 state: SAFE_STOPPED  (expected SAFE_STOPPED with rollback executed)
+
+--- pass 2: corrected patch prepared; dynamic re-plan from IMPL ---
+  [audit] ENGINE             REPLAN                 upstream change at 'IMPL' (patch source revised after failed validation of attempt #1); invalidated downstream closure [IMPL, TEST, DOCS, RELEASE, SEC_SCAN]; re-executing affected subgraph
+  [audit] ENGINE             RUN_START              stages=[REQ, IMPACT, DESIGN, IMPL, TEST, SEC_SCAN, DOCS, RELEASE]
+  [audit] ENGINE             WAVE_SCHEDULED         parallel wave: [IMPL]
+  [audit] IMPL               ENTRY_GATE_PASS        all required artifacts present: design.doc
+  [audit] IMPL               AGENT_START            Implementation (code generation) (attempt 1)
+  [audit] IMPL               DECISION               implementation-agent: CODE_GENERATED ? wrote target/agentic-runs/brownfield/generated/ClickCounter.java (18 lines) per design contract
+  [audit] IMPL               EXIT_GATE_PASS         no gate conditions
+  [audit] IMPL               STAGE_SUCCESS          implementation written: ClickCounter.java
+  [audit] ENGINE             WAVE_SCHEDULED         parallel wave: [TEST, SEC_SCAN]
+  [audit] TEST               ENTRY_GATE_PASS        no gate conditions
+  [audit] TEST               AGENT_START            Validation (compile + acceptance harness) (attempt 1)
+  [audit] TEST               AGENT_FAILURE          transient environment failure (injected) ? 1 more before stabilising
+  [audit] TEST               RETRY_SCHEDULED        attempt 1 failed; backing off 150 ms
+  [audit] SEC_SCAN           ENTRY_GATE_PASS        no gate conditions
+  [audit] SEC_SCAN           AGENT_START            Security guardrail scan (attempt 1)
+  [audit] SEC_SCAN           EXIT_GATE_PASS         no gate conditions
+  [audit] SEC_SCAN           STAGE_SUCCESS          security scan clean
+  [audit] TEST               AGENT_START            Validation (compile + acceptance harness) (attempt 2)
+  [audit] TEST               DECISION               test-agent: TESTS_GREEN ? compiled with JDK compiler API and executed acceptance harness reflectively
+  [audit] TEST               EXIT_GATE_PASS         no gate conditions
+  [audit] TEST               STAGE_SUCCESS          compile + self-test GREEN for ClickCounter
+  [audit] ENGINE             WAVE_SCHEDULED         parallel wave: [DOCS]
+  [audit] DOCS               ENTRY_GATE_PASS        no gate conditions
+  [audit] DOCS               AGENT_START            Documentation generation (attempt 1)
+  [audit] DOCS               DECISION               documentation-agent: DOCS_GENERATED ? documentation synchronised with implemented + validated behaviour
+  [audit] DOCS               EXIT_GATE_PASS         no gate conditions
+  [audit] DOCS               STAGE_SUCCESS          module documentation generated
+  [audit] ENGINE             WAVE_SCHEDULED         parallel wave: [RELEASE]
+  [audit] RELEASE            ENTRY_GATE_PASS        no gate conditions
+  [audit] RELEASE            DECISION               auto-approver (demo mode): APPROVED ? Auto-approved for non-interactive run. In production this blocks on a human decision.
+  [audit] RELEASE            AGENT_START            Release readiness & sign-off (attempt 1)
+  [audit] RELEASE            DECISION               release-agent: RELEASE_READY ? readiness derived from live pipeline facts, not self-reported status
+  [audit] RELEASE            EXIT_GATE_PASS         no gate conditions
+  [audit] RELEASE            STAGE_SUCCESS          release readiness checklist complete
+  [audit] ENGINE             RUN_END                SUCCEEDED: all stages completed
+
+================ RELIABILITY METRICS ================
+Stage success rate : 8/8 (100%)
+Total retries      : 4
+Rollbacks executed : 1
+Re-plans triggered : 1
+MTTR               : 1377 ms (across 1 incident(s))
+End-to-end latency : 239 ms
+Per-stage: 
+  REQ                attempts=1 retries=0 success=true latency=40ms
+  IMPACT             attempts=1 retries=0 success=true latency=13ms
+  DESIGN             attempts=1 retries=0 success=true latency=7ms
+  IMPL               attempts=2 retries=0 success=true latency=3ms
+  TEST               attempts=6 retries=4 success=true latency=223ms
+  SEC_SCAN           attempts=2 retries=0 success=true latency=5ms
+  DOCS               attempts=1 retries=0 success=true latency=2ms
+  RELEASE            attempts=1 retries=0 success=true latency=3ms
+=====================================================
+
+================ DECISION LINEAGE ================
+[2026-08-03T14:52:05.647994745Z] REQ              requirement-agent      SPEC_NORMALISED
+    rationale: requirement converted to testable problem statement with acceptance criteria
+[2026-08-03T14:52:05.681040562Z] IMPACT           impact-agent           IMPACT_SCOPED
+    rationale: change isolated to counting module; regression test mandatory before release
+[2026-08-03T14:52:05.687173103Z] DESIGN           design-agent           DESIGN_PRODUCED
+    rationale: isolated-module design chosen to keep blast radius minimal and validation cheap
+[2026-08-03T14:52:05.716006286Z] IMPL             implementation-agent   CODE_GENERATED
+    rationale: wrote target/agentic-runs/brownfield/generated/ClickCounter.java (18 lines) per design contract
+[2026-08-03T14:52:06.406655529Z] TEST             test-agent             TESTS_RED
+    rationale: compiled with JDK compiler API and executed acceptance harness reflectively
+[2026-08-03T14:52:06.663964878Z] TEST             test-agent             TESTS_RED
+    rationale: compiled with JDK compiler API and executed acceptance harness reflectively
+[2026-08-03T14:52:07.033753812Z] TEST             test-agent             TESTS_RED
+    rationale: compiled with JDK compiler API and executed acceptance harness reflectively
+[2026-08-03T14:52:07.546893660Z] TEST             test-agent             TESTS_RED
+    rationale: compiled with JDK compiler API and executed acceptance harness reflectively
+[2026-08-03T14:52:07.564900885Z] IMPL             implementation-agent   CODE_GENERATED
+    rationale: wrote target/agentic-runs/brownfield/generated/ClickCounter.java (18 lines) per design contract
+[2026-08-03T14:52:07.787656095Z] TEST             test-agent             TESTS_GREEN
+    rationale: compiled with JDK compiler API and executed acceptance harness reflectively
+[2026-08-03T14:52:07.790652020Z] DOCS             documentation-agent    DOCS_GENERATED
+    rationale: documentation synchronised with implemented + validated behaviour
+[2026-08-03T14:52:07.795487408Z] RELEASE          auto-approver (demo mode) APPROVED
+    rationale: Auto-approved for non-interactive run. In production this blocks on a human decision.
+[2026-08-03T14:52:07.796000510Z] RELEASE          release-agent          RELEASE_READY
+    rationale: readiness derived from live pipeline facts, not self-reported status
+==================================================
+
+Brownfield final state: SUCCEEDED

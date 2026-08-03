@@ -1,0 +1,83 @@
+
+================================================================================
+= SCENARIO 1 ? GREENFIELD: add expiring short links (TTL) to the URL shortener
+================================================================================
+  [audit] ENGINE             RUN_START              stages=[REQ, DESIGN, IMPL, TEST, SEC_SCAN, DOCS, RELEASE]
+  [audit] ENGINE             WAVE_SCHEDULED         parallel wave: [REQ]
+  [audit] REQ                ENTRY_GATE_PASS        no gate conditions
+  [audit] REQ                AGENT_START            Requirement understanding & normalisation (attempt 1)
+  [audit] REQ                DECISION               requirement-agent: SPEC_NORMALISED ? requirement converted to testable problem statement with acceptance criteria
+  [audit] REQ                EXIT_GATE_PASS         normalised spec produced
+  [audit] REQ                STAGE_SUCCESS          requirement normalised into engineering spec
+  [audit] ENGINE             WAVE_SCHEDULED         parallel wave: [DESIGN]
+  [audit] DESIGN             ENTRY_GATE_PASS        all required artifacts present: requirement.spec
+  [audit] DESIGN             AGENT_START            Architecture & design (attempt 1)
+  [audit] DESIGN             DECISION               design-agent: DESIGN_PRODUCED ? isolated-module design chosen to keep blast radius minimal and validation cheap
+  [audit] DESIGN             EXIT_GATE_PASS         all required artifacts present: design.doc
+  [audit] DESIGN             STAGE_SUCCESS          design document and API contract produced
+  [audit] ENGINE             WAVE_SCHEDULED         parallel wave: [IMPL]
+  [audit] IMPL               ENTRY_GATE_PASS        all required artifacts present: design.doc
+  [audit] IMPL               AGENT_START            Implementation (code generation) (attempt 1)
+  [audit] IMPL               DECISION               implementation-agent: CODE_GENERATED ? wrote target/agentic-runs/greenfield/generated/LinkExpiryPolicy.java (28 lines) per design contract
+  [audit] IMPL               EXIT_GATE_PASS         no gate conditions
+  [audit] IMPL               STAGE_SUCCESS          implementation written: LinkExpiryPolicy.java
+  [audit] ENGINE             WAVE_SCHEDULED         parallel wave: [TEST, SEC_SCAN]
+  [audit] SEC_SCAN           ENTRY_GATE_PASS        no gate conditions
+  [audit] SEC_SCAN           AGENT_START            Security guardrail scan (attempt 1)
+  [audit] SEC_SCAN           EXIT_GATE_PASS         no gate conditions
+  [audit] SEC_SCAN           STAGE_SUCCESS          security scan clean
+  [audit] TEST               ENTRY_GATE_PASS        no gate conditions
+  [audit] TEST               AGENT_START            Validation (compile + acceptance harness) (attempt 1)
+  [audit] TEST               DECISION               test-agent: TESTS_GREEN ? compiled with JDK compiler API and executed acceptance harness reflectively
+  [audit] TEST               EXIT_GATE_PASS         no gate conditions
+  [audit] TEST               STAGE_SUCCESS          compile + self-test GREEN for LinkExpiryPolicy
+  [audit] ENGINE             WAVE_SCHEDULED         parallel wave: [DOCS]
+  [audit] DOCS               ENTRY_GATE_PASS        no gate conditions
+  [audit] DOCS               AGENT_START            Documentation generation (attempt 1)
+  [audit] DOCS               DECISION               documentation-agent: DOCS_GENERATED ? documentation synchronised with implemented + validated behaviour
+  [audit] DOCS               EXIT_GATE_PASS         no gate conditions
+  [audit] DOCS               STAGE_SUCCESS          module documentation generated
+  [audit] ENGINE             WAVE_SCHEDULED         parallel wave: [RELEASE]
+  [audit] RELEASE            ENTRY_GATE_PASS        no gate conditions
+  [audit] RELEASE            DECISION               auto-approver (demo mode): APPROVED ? Auto-approved for non-interactive run. In production this blocks on a human decision.
+  [audit] RELEASE            AGENT_START            Release readiness & sign-off (attempt 1)
+  [audit] RELEASE            DECISION               release-agent: RELEASE_READY ? readiness derived from live pipeline facts, not self-reported status
+  [audit] RELEASE            EXIT_GATE_PASS         no gate conditions
+  [audit] RELEASE            STAGE_SUCCESS          release readiness checklist complete
+  [audit] ENGINE             RUN_END                SUCCEEDED: all stages completed
+
+================ RELIABILITY METRICS ================
+Stage success rate : 7/7 (100%)
+Total retries      : 0
+Rollbacks executed : 0
+Re-plans triggered : 0
+MTTR               : 0 ms (across 0 incident(s))
+End-to-end latency : 854 ms
+Per-stage: 
+  REQ                attempts=1 retries=0 success=true latency=40ms
+  DESIGN             attempts=1 retries=0 success=true latency=7ms
+  IMPL               attempts=1 retries=0 success=true latency=22ms
+  TEST               attempts=1 retries=0 success=true latency=736ms
+  SEC_SCAN           attempts=1 retries=0 success=true latency=4ms
+  DOCS               attempts=1 retries=0 success=true latency=2ms
+  RELEASE            attempts=1 retries=0 success=true latency=2ms
+=====================================================
+
+================ DECISION LINEAGE ================
+[2026-08-03T14:52:04.675138301Z] REQ              requirement-agent      SPEC_NORMALISED
+    rationale: requirement converted to testable problem statement with acceptance criteria
+[2026-08-03T14:52:04.702545253Z] DESIGN           design-agent           DESIGN_PRODUCED
+    rationale: isolated-module design chosen to keep blast radius minimal and validation cheap
+[2026-08-03T14:52:04.728151766Z] IMPL             implementation-agent   CODE_GENERATED
+    rationale: wrote target/agentic-runs/greenfield/generated/LinkExpiryPolicy.java (28 lines) per design contract
+[2026-08-03T14:52:05.467236587Z] TEST             test-agent             TESTS_GREEN
+    rationale: compiled with JDK compiler API and executed acceptance harness reflectively
+[2026-08-03T14:52:05.473615046Z] DOCS             documentation-agent    DOCS_GENERATED
+    rationale: documentation synchronised with implemented + validated behaviour
+[2026-08-03T14:52:05.483315125Z] RELEASE          auto-approver (demo mode) APPROVED
+    rationale: Auto-approved for non-interactive run. In production this blocks on a human decision.
+[2026-08-03T14:52:05.483807042Z] RELEASE          release-agent          RELEASE_READY
+    rationale: readiness derived from live pipeline facts, not self-reported status
+==================================================
+
+Greenfield final state: SUCCEEDED

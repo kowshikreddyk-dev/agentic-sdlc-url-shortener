@@ -1,0 +1,85 @@
+{"ts":"2026-08-03T14:52:05.605140046Z","stage":"ENGINE","event":"RUN_START","detail":"stages=[REQ, IMPACT, DESIGN, IMPL, TEST, SEC_SCAN, DOCS, RELEASE]"}
+{"ts":"2026-08-03T14:52:05.619587892Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [REQ]"}
+{"ts":"2026-08-03T14:52:05.627977106Z","stage":"REQ","event":"ENTRY_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:05.643393663Z","stage":"REQ","event":"AGENT_START","detail":"Requirement understanding & normalisation (attempt 1)"}
+{"ts":"2026-08-03T14:52:05.661811670Z","stage":"REQ","event":"DECISION","detail":"requirement-agent: SPEC_NORMALISED — requirement converted to testable problem statement with acceptance criteria"}
+{"ts":"2026-08-03T14:52:05.665419020Z","stage":"REQ","event":"EXIT_GATE_PASS","detail":"normalised spec produced"}
+{"ts":"2026-08-03T14:52:05.665879721Z","stage":"REQ","event":"STAGE_SUCCESS","detail":"requirement normalised into engineering spec"}
+{"ts":"2026-08-03T14:52:05.668257233Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [IMPACT]"}
+{"ts":"2026-08-03T14:52:05.671643642Z","stage":"IMPACT","event":"ENTRY_GATE_PASS","detail":"all required artifacts present: requirement.spec"}
+{"ts":"2026-08-03T14:52:05.673013349Z","stage":"IMPACT","event":"AGENT_START","detail":"Codebase reasoning / impact analysis (attempt 1)"}
+{"ts":"2026-08-03T14:52:05.681064879Z","stage":"IMPACT","event":"DECISION","detail":"impact-agent: IMPACT_SCOPED — change isolated to counting module; regression test mandatory before release"}
+{"ts":"2026-08-03T14:52:05.681641621Z","stage":"IMPACT","event":"EXIT_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:05.682059264Z","stage":"IMPACT","event":"STAGE_SUCCESS","detail":"impact analysis complete — blast radius scoped"}
+{"ts":"2026-08-03T14:52:05.684439659Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [DESIGN]"}
+{"ts":"2026-08-03T14:52:05.685466455Z","stage":"DESIGN","event":"ENTRY_GATE_PASS","detail":"all required artifacts present: requirement.spec"}
+{"ts":"2026-08-03T14:52:05.685851201Z","stage":"DESIGN","event":"AGENT_START","detail":"Architecture & design (attempt 1)"}
+{"ts":"2026-08-03T14:52:05.687212113Z","stage":"DESIGN","event":"DECISION","detail":"design-agent: DESIGN_PRODUCED — isolated-module design chosen to keep blast radius minimal and validation cheap"}
+{"ts":"2026-08-03T14:52:05.689989638Z","stage":"DESIGN","event":"EXIT_GATE_PASS","detail":"all required artifacts present: design.doc"}
+{"ts":"2026-08-03T14:52:05.692038301Z","stage":"DESIGN","event":"STAGE_SUCCESS","detail":"design document and API contract produced"}
+{"ts":"2026-08-03T14:52:05.692645983Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [IMPL]"}
+{"ts":"2026-08-03T14:52:05.693390906Z","stage":"IMPL","event":"ENTRY_GATE_PASS","detail":"all required artifacts present: design.doc"}
+{"ts":"2026-08-03T14:52:05.693742490Z","stage":"IMPL","event":"AGENT_START","detail":"Implementation (code generation) (attempt 1)"}
+{"ts":"2026-08-03T14:52:05.716033020Z","stage":"IMPL","event":"DECISION","detail":"implementation-agent: CODE_GENERATED — wrote target/agentic-runs/brownfield/generated/ClickCounter.java (18 lines) per design contract"}
+{"ts":"2026-08-03T14:52:05.716783040Z","stage":"IMPL","event":"EXIT_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:05.717137144Z","stage":"IMPL","event":"STAGE_SUCCESS","detail":"implementation written: ClickCounter.java"}
+{"ts":"2026-08-03T14:52:05.717468304Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [TEST, SEC_SCAN]"}
+{"ts":"2026-08-03T14:52:05.721416945Z","stage":"TEST","event":"ENTRY_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:05.721983834Z","stage":"TEST","event":"AGENT_START","detail":"Validation (compile + acceptance harness) (attempt 1)"}
+{"ts":"2026-08-03T14:52:05.727630343Z","stage":"SEC_SCAN","event":"ENTRY_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:05.728020882Z","stage":"SEC_SCAN","event":"AGENT_START","detail":"Security guardrail scan (attempt 1)"}
+{"ts":"2026-08-03T14:52:05.728932672Z","stage":"SEC_SCAN","event":"EXIT_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:05.729217591Z","stage":"SEC_SCAN","event":"STAGE_SUCCESS","detail":"security scan clean"}
+{"ts":"2026-08-03T14:52:06.406670644Z","stage":"TEST","event":"DECISION","detail":"test-agent: TESTS_RED — compiled with JDK compiler API and executed acceptance harness reflectively"}
+{"ts":"2026-08-03T14:52:06.410933334Z","stage":"TEST","event":"AGENT_FAILURE","detail":"self-test returned false for ClickCounter"}
+{"ts":"2026-08-03T14:52:06.418545765Z","stage":"TEST","event":"RETRY_SCHEDULED","detail":"attempt 1 failed; backing off 150 ms"}
+{"ts":"2026-08-03T14:52:06.570195530Z","stage":"TEST","event":"AGENT_START","detail":"Validation (compile + acceptance harness) (attempt 2)"}
+{"ts":"2026-08-03T14:52:06.663977568Z","stage":"TEST","event":"DECISION","detail":"test-agent: TESTS_RED — compiled with JDK compiler API and executed acceptance harness reflectively"}
+{"ts":"2026-08-03T14:52:06.664432463Z","stage":"TEST","event":"AGENT_FAILURE","detail":"self-test returned false for ClickCounter"}
+{"ts":"2026-08-03T14:52:06.664633298Z","stage":"TEST","event":"RETRY_SCHEDULED","detail":"attempt 2 failed; backing off 150 ms"}
+{"ts":"2026-08-03T14:52:06.965025565Z","stage":"TEST","event":"AGENT_START","detail":"Validation (compile + acceptance harness) (attempt 3)"}
+{"ts":"2026-08-03T14:52:07.033767729Z","stage":"TEST","event":"DECISION","detail":"test-agent: TESTS_RED — compiled with JDK compiler API and executed acceptance harness reflectively"}
+{"ts":"2026-08-03T14:52:07.034160805Z","stage":"TEST","event":"AGENT_FAILURE","detail":"self-test returned false for ClickCounter"}
+{"ts":"2026-08-03T14:52:07.034731995Z","stage":"TEST","event":"RETRY_SCHEDULED","detail":"attempt 3 failed; backing off 150 ms"}
+{"ts":"2026-08-03T14:52:07.485122155Z","stage":"TEST","event":"AGENT_START","detail":"Validation (compile + acceptance harness) (attempt 4)"}
+{"ts":"2026-08-03T14:52:07.546907698Z","stage":"TEST","event":"DECISION","detail":"test-agent: TESTS_RED — compiled with JDK compiler API and executed acceptance harness reflectively"}
+{"ts":"2026-08-03T14:52:07.547260753Z","stage":"TEST","event":"AGENT_FAILURE","detail":"self-test returned false for ClickCounter"}
+{"ts":"2026-08-03T14:52:07.547564209Z","stage":"ENGINE","event":"ROLLBACK_BEGIN","detail":"unrecoverable failure at TEST; compensating in reverse completion order"}
+{"ts":"2026-08-03T14:52:07.548101908Z","stage":"IMPL","event":"ROLLBACK_EXECUTED","detail":"restored original source from backup: target/agentic-runs/brownfield/generated/ClickCounter.java.bak"}
+{"ts":"2026-08-03T14:52:07.548299641Z","stage":"ENGINE","event":"SAFE_STOP","detail":"engine halted in a safe, auditable state"}
+{"ts":"2026-08-03T14:52:07.550197290Z","stage":"ENGINE","event":"RUN_END","detail":"SAFE_STOPPED: stage TEST failed after retries/fallback"}
+{"ts":"2026-08-03T14:52:07.556413345Z","stage":"ENGINE","event":"REPLAN","detail":"upstream change at 'IMPL' (patch source revised after failed validation of attempt #1); invalidated downstream closure [IMPL, TEST, DOCS, RELEASE, SEC_SCAN]; re-executing affected subgraph"}
+{"ts":"2026-08-03T14:52:07.556781746Z","stage":"ENGINE","event":"RUN_START","detail":"stages=[REQ, IMPACT, DESIGN, IMPL, TEST, SEC_SCAN, DOCS, RELEASE]"}
+{"ts":"2026-08-03T14:52:07.557028977Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [IMPL]"}
+{"ts":"2026-08-03T14:52:07.562836705Z","stage":"IMPL","event":"ENTRY_GATE_PASS","detail":"all required artifacts present: design.doc"}
+{"ts":"2026-08-03T14:52:07.563145933Z","stage":"IMPL","event":"AGENT_START","detail":"Implementation (code generation) (attempt 1)"}
+{"ts":"2026-08-03T14:52:07.564914100Z","stage":"IMPL","event":"DECISION","detail":"implementation-agent: CODE_GENERATED — wrote target/agentic-runs/brownfield/generated/ClickCounter.java (18 lines) per design contract"}
+{"ts":"2026-08-03T14:52:07.565274705Z","stage":"IMPL","event":"EXIT_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:07.565430903Z","stage":"IMPL","event":"STAGE_SUCCESS","detail":"implementation written: ClickCounter.java"}
+{"ts":"2026-08-03T14:52:07.565632637Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [TEST, SEC_SCAN]"}
+{"ts":"2026-08-03T14:52:07.568459175Z","stage":"TEST","event":"ENTRY_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:07.568862003Z","stage":"TEST","event":"AGENT_START","detail":"Validation (compile + acceptance harness) (attempt 1)"}
+{"ts":"2026-08-03T14:52:07.569214716Z","stage":"TEST","event":"AGENT_FAILURE","detail":"transient environment failure (injected) — 1 more before stabilising"}
+{"ts":"2026-08-03T14:52:07.569442568Z","stage":"TEST","event":"RETRY_SCHEDULED","detail":"attempt 1 failed; backing off 150 ms"}
+{"ts":"2026-08-03T14:52:07.569956984Z","stage":"SEC_SCAN","event":"ENTRY_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:07.570131139Z","stage":"SEC_SCAN","event":"AGENT_START","detail":"Security guardrail scan (attempt 1)"}
+{"ts":"2026-08-03T14:52:07.570827940Z","stage":"SEC_SCAN","event":"EXIT_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:07.574472314Z","stage":"SEC_SCAN","event":"STAGE_SUCCESS","detail":"security scan clean"}
+{"ts":"2026-08-03T14:52:07.719811060Z","stage":"TEST","event":"AGENT_START","detail":"Validation (compile + acceptance harness) (attempt 2)"}
+{"ts":"2026-08-03T14:52:07.787670465Z","stage":"TEST","event":"DECISION","detail":"test-agent: TESTS_GREEN — compiled with JDK compiler API and executed acceptance harness reflectively"}
+{"ts":"2026-08-03T14:52:07.788129012Z","stage":"TEST","event":"EXIT_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:07.788325782Z","stage":"TEST","event":"STAGE_SUCCESS","detail":"compile + self-test GREEN for ClickCounter"}
+{"ts":"2026-08-03T14:52:07.789377339Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [DOCS]"}
+{"ts":"2026-08-03T14:52:07.789951965Z","stage":"DOCS","event":"ENTRY_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:07.790123077Z","stage":"DOCS","event":"AGENT_START","detail":"Documentation generation (attempt 1)"}
+{"ts":"2026-08-03T14:52:07.790668326Z","stage":"DOCS","event":"DECISION","detail":"documentation-agent: DOCS_GENERATED — documentation synchronised with implemented + validated behaviour"}
+{"ts":"2026-08-03T14:52:07.790951258Z","stage":"DOCS","event":"EXIT_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:07.791086663Z","stage":"DOCS","event":"STAGE_SUCCESS","detail":"module documentation generated"}
+{"ts":"2026-08-03T14:52:07.791258265Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [RELEASE]"}
+{"ts":"2026-08-03T14:52:07.793870362Z","stage":"RELEASE","event":"ENTRY_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:07.795502863Z","stage":"RELEASE","event":"DECISION","detail":"auto-approver (demo mode): APPROVED — Auto-approved for non-interactive run. In production this blocks on a human decision."}
+{"ts":"2026-08-03T14:52:07.795810651Z","stage":"RELEASE","event":"AGENT_START","detail":"Release readiness & sign-off (attempt 1)"}
+{"ts":"2026-08-03T14:52:07.796009952Z","stage":"RELEASE","event":"DECISION","detail":"release-agent: RELEASE_READY — readiness derived from live pipeline facts, not self-reported status"}
+{"ts":"2026-08-03T14:52:07.796182946Z","stage":"RELEASE","event":"EXIT_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:07.796304863Z","stage":"RELEASE","event":"STAGE_SUCCESS","detail":"release readiness checklist complete"}
+{"ts":"2026-08-03T14:52:07.796499611Z","stage":"ENGINE","event":"RUN_END","detail":"SUCCEEDED: all stages completed"}

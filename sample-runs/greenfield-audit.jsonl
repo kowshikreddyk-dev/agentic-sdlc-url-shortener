@@ -1,0 +1,43 @@
+{"ts":"2026-08-03T14:52:04.634030933Z","stage":"ENGINE","event":"RUN_START","detail":"stages=[REQ, DESIGN, IMPL, TEST, SEC_SCAN, DOCS, RELEASE]"}
+{"ts":"2026-08-03T14:52:04.646526514Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [REQ]"}
+{"ts":"2026-08-03T14:52:04.655497435Z","stage":"REQ","event":"ENTRY_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:04.673148899Z","stage":"REQ","event":"AGENT_START","detail":"Requirement understanding & normalisation (attempt 1)"}
+{"ts":"2026-08-03T14:52:04.689089588Z","stage":"REQ","event":"DECISION","detail":"requirement-agent: SPEC_NORMALISED — requirement converted to testable problem statement with acceptance criteria"}
+{"ts":"2026-08-03T14:52:04.689929206Z","stage":"REQ","event":"EXIT_GATE_PASS","detail":"normalised spec produced"}
+{"ts":"2026-08-03T14:52:04.692659234Z","stage":"REQ","event":"STAGE_SUCCESS","detail":"requirement normalised into engineering spec"}
+{"ts":"2026-08-03T14:52:04.694099886Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [DESIGN]"}
+{"ts":"2026-08-03T14:52:04.700140218Z","stage":"DESIGN","event":"ENTRY_GATE_PASS","detail":"all required artifacts present: requirement.spec"}
+{"ts":"2026-08-03T14:52:04.702009390Z","stage":"DESIGN","event":"AGENT_START","detail":"Architecture & design (attempt 1)"}
+{"ts":"2026-08-03T14:52:04.702762382Z","stage":"DESIGN","event":"DECISION","detail":"design-agent: DESIGN_PRODUCED — isolated-module design chosen to keep blast radius minimal and validation cheap"}
+{"ts":"2026-08-03T14:52:04.704029732Z","stage":"DESIGN","event":"EXIT_GATE_PASS","detail":"all required artifacts present: design.doc"}
+{"ts":"2026-08-03T14:52:04.704384646Z","stage":"DESIGN","event":"STAGE_SUCCESS","detail":"design document and API contract produced"}
+{"ts":"2026-08-03T14:52:04.706060845Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [IMPL]"}
+{"ts":"2026-08-03T14:52:04.709157778Z","stage":"IMPL","event":"ENTRY_GATE_PASS","detail":"all required artifacts present: design.doc"}
+{"ts":"2026-08-03T14:52:04.709635865Z","stage":"IMPL","event":"AGENT_START","detail":"Implementation (code generation) (attempt 1)"}
+{"ts":"2026-08-03T14:52:04.728174687Z","stage":"IMPL","event":"DECISION","detail":"implementation-agent: CODE_GENERATED — wrote target/agentic-runs/greenfield/generated/LinkExpiryPolicy.java (28 lines) per design contract"}
+{"ts":"2026-08-03T14:52:04.729793590Z","stage":"IMPL","event":"EXIT_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:04.730145898Z","stage":"IMPL","event":"STAGE_SUCCESS","detail":"implementation written: LinkExpiryPolicy.java"}
+{"ts":"2026-08-03T14:52:04.733796634Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [TEST, SEC_SCAN]"}
+{"ts":"2026-08-03T14:52:04.735527027Z","stage":"SEC_SCAN","event":"ENTRY_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:04.735808310Z","stage":"SEC_SCAN","event":"AGENT_START","detail":"Security guardrail scan (attempt 1)"}
+{"ts":"2026-08-03T14:52:04.737702017Z","stage":"SEC_SCAN","event":"EXIT_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:04.738011045Z","stage":"SEC_SCAN","event":"STAGE_SUCCESS","detail":"security scan clean"}
+{"ts":"2026-08-03T14:52:04.745538930Z","stage":"TEST","event":"ENTRY_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:04.746118579Z","stage":"TEST","event":"AGENT_START","detail":"Validation (compile + acceptance harness) (attempt 1)"}
+{"ts":"2026-08-03T14:52:05.467252690Z","stage":"TEST","event":"DECISION","detail":"test-agent: TESTS_GREEN — compiled with JDK compiler API and executed acceptance harness reflectively"}
+{"ts":"2026-08-03T14:52:05.470351334Z","stage":"TEST","event":"EXIT_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:05.470696172Z","stage":"TEST","event":"STAGE_SUCCESS","detail":"compile + self-test GREEN for LinkExpiryPolicy"}
+{"ts":"2026-08-03T14:52:05.471429789Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [DOCS]"}
+{"ts":"2026-08-03T14:52:05.472548139Z","stage":"DOCS","event":"ENTRY_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:05.472839788Z","stage":"DOCS","event":"AGENT_START","detail":"Documentation generation (attempt 1)"}
+{"ts":"2026-08-03T14:52:05.473631965Z","stage":"DOCS","event":"DECISION","detail":"documentation-agent: DOCS_GENERATED — documentation synchronised with implemented + validated behaviour"}
+{"ts":"2026-08-03T14:52:05.473900975Z","stage":"DOCS","event":"EXIT_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:05.474145832Z","stage":"DOCS","event":"STAGE_SUCCESS","detail":"module documentation generated"}
+{"ts":"2026-08-03T14:52:05.479596366Z","stage":"ENGINE","event":"WAVE_SCHEDULED","detail":"parallel wave: [RELEASE]"}
+{"ts":"2026-08-03T14:52:05.482727920Z","stage":"RELEASE","event":"ENTRY_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:05.483332518Z","stage":"RELEASE","event":"DECISION","detail":"auto-approver (demo mode): APPROVED — Auto-approved for non-interactive run. In production this blocks on a human decision."}
+{"ts":"2026-08-03T14:52:05.483621135Z","stage":"RELEASE","event":"AGENT_START","detail":"Release readiness & sign-off (attempt 1)"}
+{"ts":"2026-08-03T14:52:05.483816653Z","stage":"RELEASE","event":"DECISION","detail":"release-agent: RELEASE_READY — readiness derived from live pipeline facts, not self-reported status"}
+{"ts":"2026-08-03T14:52:05.484072944Z","stage":"RELEASE","event":"EXIT_GATE_PASS","detail":"no gate conditions"}
+{"ts":"2026-08-03T14:52:05.484226597Z","stage":"RELEASE","event":"STAGE_SUCCESS","detail":"release readiness checklist complete"}
+{"ts":"2026-08-03T14:52:05.486035298Z","stage":"ENGINE","event":"RUN_END","detail":"SUCCEEDED: all stages completed"}
